@@ -27,10 +27,13 @@
 
 ## 📦 Installation
 
-### 方式一：ClawHub 一键安装（推荐）
+### 方式一：ClawHub 一键安装（推荐）/腾讯Skillhub一键安装 
 
 ```bash
 openclaw skills install @jangviktor-web/novel2voice
+
+# 腾讯Skillhub 把下面这句话复制到wordbuddy、Qclaw 、openclaw即可安装 
+请根据 https://skillhub.cn/install/skillhub.md，安装 @user_ff4d9420/novel2voice。
 ```
 
 ### 方式二：直接克隆
