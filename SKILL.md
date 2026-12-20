@@ -1,6 +1,6 @@
 ---
 name: novel2voice
-version: 2.19.1
+version: 2.20.0
 description: >
   小说文本或字幕文件 → 多角色有声书音频。
   默认 Edge TTS（500+ 音色），可选 MiMo TTS。
@@ -34,6 +34,23 @@ tags: [tts, audiobook, novel, multi-speaker, edge-tts, mimo-api, subtitle, srt, 
 | 用户发字幕文件 (.srt/.ass) 要求转语音 | ✅ |
 | 单段文本朗读 | ❌ 用 `mimo-tts-wav` |
 | 唱歌 | ❌ 用 `mimo-tts-wav` + `唱歌` |
+
+
+---
+
+## ⚡ 快速路径：直接扔小说（v2.20.0，优先于下方确认流程）
+
+用户**直接发小说文本或小说文件**、没有要求先选音色时，立即生成，**跳过 Step 4 用户确认**：
+
+```bash
+python3 scripts/auto_cast.py novel.txt out.mp3
+```
+
+- 自动切分旁白/对话、提取角色、推断性别/年龄、每角色分配独立音色（同组不重样）、合成合并。
+- 连载/分批生成必须带 `--characters characters.json`，已定角色音色永不改派、跨章不漂移。
+- 只想看分配不生成：加 `--dry-run`。
+- 仅当用户明确说「先选音色」/ 想自己挑音色时，才走下方 Step 1–4 确认流程。
+- 长篇角色多时，可先用 LLM 出角色表写入 `characters.json`，再跑脚本兜底分配。
 
 ---
 
@@ -160,7 +177,7 @@ python3 --version | head -1
 
 ### 禁止操作（Don'ts）
 
-- ❌ 不要跳过 Step 4 用户确认直接生成音频
+- ❌ 不要跳过 Step 4 用户确认直接生成音频（例外：用户直接发小说走上方 ⚡ 快速路径）
 - ❌ 不要给所有角色分配同一音色（除非用户明确要求「全部用XX」）
 - ❌ 不要将 API Key 明文输出到聊天窗口或日志中
 - ❌ 不要修改用户原始文本/字幕文件（只读，输出到新路径）
