@@ -1,15 +1,16 @@
-
 <div align="center">
-  
-<img width="200" alt="1000194859" src="https://github.com/user-attachments/assets/d1ff2b9f-bfa4-4774-8d8e-27144985fafe" />
 
+<img width="200" alt="Novel2Voice logo" src="https://github.com/user-attachments/assets/d1ff2b9f-bfa4-4774-8d8e-27144985fafe" />
 
-# Novel2Voice
+# 🎙️ Novel2Voice
 
-**小说 / 视频字幕 → 多角色有声书，一步到位。**
+### 小说 / 视频字幕 → 多角色有声书，一步到位
+### Drop in a novel — get a full-cast audiobook.
 
-自动角色识别 · 情感标注 · 智能音色分配 · 异步并发生成 · 500+ 音色
+**直接扔小说，自动选角配音：旁白一个声、每个角色一个声，连载跨章不换声。**
 
+[![Release](https://img.shields.io/github/v/release/jangviktor-web/novel2voice?style=flat-square&color=8b5cf6)](https://github.com/jangviktor-web/novel2voice/releases)
+[![Stars](https://img.shields.io/github/stars/jangviktor-web/novel2voice?style=flat-square&color=f59e0b)](https://github.com/jangviktor-web/novel2voice/stargazers)
 [![Edge TTS](https://img.shields.io/badge/Edge_TTS-500+_Voices-orange?style=flat-square&logo=microsoftedge&logoColor=white)](https://learn.microsoft.com/en-us/azure/ai-services/speech-service/language-support)
 [![MiMo TTS](https://img.shields.io/badge/MiMo_TTS-9_Voices-green?style=flat-square)](https://mimo.xiaomi.com)
 [![Python](https://img.shields.io/badge/Python-3.8+-yellow?style=flat-square&logo=python&logoColor=white)](https://python.org)
@@ -19,20 +20,76 @@
 
 <br/>
 
-<a href="#-Installation">安装</a> <a href="#-quick-start">快速开始</a> · <a href="#-features">Features</a> · <a href="#-voice-library">音色</a> · <a href="#-usage">Usage</a> · <a href="#-workflow">工作流</a> · <a href="#-comparison">Comparison</a> · <a href="references/">Docs</a>
+<a href="#-30-秒演示">🎬 演示</a> · <a href="#-快速开始">🚀 快速开始</a> · <a href="#-installation">📦 安装</a> · <a href="#-features">✨ 功能</a> · <a href="#-voice-library">🎙️ 音色</a> · <a href="#-实现路径">🗺️ 实现路径</a> · <a href="#-usage">📖 用法</a> · <a href="CHANGELOG.md">📋 更新日志</a>
 
 </div>
 
 ---
 
+## 🎬 30 秒演示
+
+<div align="center">
+
+![auto_cast 演示：扔小说自动多音色生成](assets/demo.gif)
+
+**▶ [看演示视频（含真实多音色音频）](assets/demo.mp4)** · **🎧 [听完整演示音频 demo.mp3](assets/demo.mp3)** · **📄 [演示小说原文](examples/demo_novel.txt)**
+
+</div>
+
+上图实测：4 个角色 + 旁白，15 段全自动归属——旁白云扬、沈砚云希、林晚晴晓晓、老掌门云泽、小豆子晓双，**每人一个声，不用选、不用确认**。
+
+---
+
+## 🚀 快速开始
+
+### ⚡ 最快：直接扔小说（v2.20.0 新）
+
+```bash
+python3 scripts/auto_cast.py novel.txt out.mp3            # 直接生成多角色有声书
+python3 scripts/auto_cast.py novel.txt out.mp3 --dry-run  # 只看角色→音色分配
+python3 scripts/auto_cast.py ch2.txt ch2.mp3 --characters characters.json  # 连载跨章复用，音色不漂移
+```
+
+零额外依赖（Python 标准库 + ffmpeg）。自动切分旁白/对话、提取说话人、推断性别/年龄、每角色分配独立音色（同性别同年龄也不重样），`characters.json` 持久化已定角色。
+
+### 📚 全功能引擎
+
+```bash
+# 小说文本 → 有声书（LLM 角色分析 + 情感标注）
+python3 scripts/generate_audiobook.py --auto novel.txt ./output
+
+# 异步并发（推荐，3-5x 加速）
+python3 scripts/generate_audiobook.py --auto novel.txt ./output --async --concurrent 5
+
+# 字幕转语音
+python3 scripts/generate_audiobook.py --subtitle movie.srt ./output
+```
+
+输出：
+
+```
+output/
+├── output_complete.mp3      ← 完整有声书
+├── chapters/                ← 按章节拆分
+│   ├── 001_第一章.mp3
+│   └── 002_第二章.mp3
+├── segments/                ← 单片段（可选保留）
+└── generation_log.json      ← 生成日志
+```
+
+> [!TIP]
+> 首次运行会自动生成 3 段预览（`preview.mp3`），确认音色满意后再全量生成。作为 Agent Skill 使用时，直接发小说文本即走快速路径生成；说「先选音色」才进入确认流程。
+
+---
+
 ## 📦 Installation
 
-### 方式一：ClawHub 一键安装（推荐）/腾讯Skillhub一键安装 
+### 方式一：ClawHub 一键安装（推荐）/ 腾讯 Skillhub 一键安装
 
 ```bash
 openclaw skills install @jangviktor-web/novel2voice
 
-# 腾讯Skillhub 把下面这句话复制到wordbuddy、Qclaw 、openclaw即可安装 
+# 腾讯 Skillhub：把下面这句话复制到 WorkBuddy、QClaw、OpenClaw 即可安装
 请根据 https://skillhub.cn/install/skillhub.md，安装 @user_ff4d9420/novel2voice。
 ```
 
@@ -63,12 +120,12 @@ cp -r novel2voice ~/.qoderworkcn/skills/novel2voice
 |---|---|---|---|
 | Python | ≥ 3.8 | 主脚本运行 | ✅ |
 | FFmpeg | 任意 | MP3 编码 + 响度标准化 | ✅ |
-| requests | 最新 | HTTP 请求 TTS API | ✅ |
+| requests | 最新 | HTTP 请求 TTS API（全功能引擎） | ✅ |
 | charset_normalizer | 最新 | 字幕文件编码检测 | 推荐 |
 | 网络连接 | — | 调用 Edge TTS / MiMo API | ✅ |
 
 > [!NOTE]
-> Edge TTS 为默认后端，无需 API Key，开箱即用。MiMo TTS 需要额外设置 `MIMO_API_KEY`。
+> Edge TTS 为默认后端，无需 API Key，开箱即用。MiMo TTS 需要额外设置 `MIMO_API_KEY`。`auto_cast.py` 快速路径零额外依赖。
 
 ---
 
@@ -76,10 +133,13 @@ cp -r novel2voice ~/.qoderworkcn/skills/novel2voice
 
 | | Feature | Description |
 |---|---|---|
-| 🎭 | **多角色自动分配** | LLM 分析角色性别/年龄/性格，自动匹配最佳音色 |
+| ⚡ | **扔小说即生成** | `auto_cast.py` 直接发文本就出多角色音频，跳过选音色确认（v2.20.0） |
+| 🎭 | **多角色自动分配** | 角色性别/年龄/性格识别，自动匹配最佳音色 |
+| 👥 | **每角色独立音色** | 音色池轮流分配，两个青年女主也听得出谁是谁（v2.20.0） |
+| 💾 | **跨章音色持久化** | `characters.json` 已定角色永不改派，连载不漂移（v2.20.0） |
 | 🎨 | **情感风格控制** | 50+ 情感标签（温柔/愤怒/悲伤/撒娇…）、方言、唱歌模式 |
 | 📝 | **字幕转语音** | SRT/ASS 字幕文件，多编码自动检测，按时间轴对齐生成 |
-| ⚡ | **异步并发** | 多线程 TTS 生成，速度提升 3-5x，支持断点续传 |
+| 🚀 | **异步并发** | 多线程 TTS 生成，速度提升 3-5x，支持断点续传 |
 | 🔊 | **500+ 音色** | Edge TTS 覆盖 100+ 语言/地区，中文 28 个精品音色 |
 | 🎵 | **MiMo TTS** | 小米 MiMo 音色设计、音色复刻、唱歌（需 API Key） |
 | 🎧 | **在线试听** | 内置 HTML 音色试听页面，搜索/筛选/一键复制 |
@@ -89,61 +149,31 @@ cp -r novel2voice ~/.qoderworkcn/skills/novel2voice
 
 ---
 
-## 🚀 Quick Start
+## 🗺️ 实现路径
 
-### 1. 环境准备
+<div align="center">
 
-```bash
-# 检查依赖
-python3 --version   # ≥ 3.8
-ffmpeg -version     # 音频格式转换 + 响度标准化
+![Novel2Voice 实现路径架构图](assets/architecture.svg)
 
-# 安装 Python 依赖
-pip install requests charset_normalizer
-```
+</div>
 
-### 2. 一键生成
-
-```bash
-# 小说文本 → 有声书（自动识别角色）
-python3 scripts/generate_audiobook.py --auto novel.txt ./output
-
-# 异步并发（推荐，3-5x 加速）
-python3 scripts/generate_audiobook.py --auto novel.txt ./output --async --concurrent 5
-```
-
-### 3. 完成
-
-输出文件在 `./output/` 目录：
-
-```
-output/
-├── output_complete.mp3      ← 完整有声书
-├── chapters/                ← 按章节拆分
-│   ├── 001_第一章.mp3
-│   └── 002_第二章.mp3
-├── segments/                ← 单片段（可选保留）
-└── generation_log.json      ← 生成日志
-```
-
-> [!TIP]
-> 首次运行会自动生成 3 段预览（`preview.mp3`），确认音色满意后再全量生成。
+| 阶段 | 做什么 | 关键点 |
+|---|---|---|
+| **1. 输入** | 小说 txt / 直接发文本 / SRT·ASS 字幕 | 章节按「第X章/回/节」自动拆分 |
+| **2. 切分** | 旁白与对话分离 | 引号（“”「」『』）+ 说话动词（说道/喊道/笑道…）归属 |
+| **3. 角色提取** | 提取说话人，推断性别/年龄 | 只看含角色名的旁白句，防特征串扰 |
+| **4. 音色分配** | 性别×年龄音色池轮流分配 | 全局不重样；旁白固定云扬 |
+| **5. TTS 合成** | Edge TTS（默认）/ MiMo TTS | 异步并发、断点续传、情感标注 |
+| **6. 合并输出** | ffmpeg 合并 + 响度标准化 | 完整 MP3 / 分章 MP3 |
+| **💾 持久化** | `characters.json` 跨章复用 | 已定角色永不改派，新角色才分配 |
 
 ---
 
 ## 📖 Usage
 
-### 基础用法
-
-```bash
-# 自动模式：LLM 分析角色 → 分配音色 → 生成
-python3 scripts/generate_audiobook.py --auto novel.txt ./output
-```
-
 ### 指定角色音色
 
 ```bash
-# 手动指定角色→音色映射
 python3 scripts/generate_audiobook.py --auto novel.txt ./output \
   --character-voices '{"旁白":"云扬","许七安":"云希","洛玉衡":"晓涵","李妙真":"晓墨"}'
 ```
@@ -151,7 +181,6 @@ python3 scripts/generate_audiobook.py --auto novel.txt ./output \
 ### 字幕转语音
 
 ```bash
-# SRT 字幕
 python3 scripts/generate_audiobook.py --subtitle movie.srt ./output
 
 # ASS 字幕 + 指定说话人音色
@@ -162,16 +191,13 @@ python3 scripts/generate_audiobook.py --subtitle anime.ass ./output \
 ### 使用 MiMo TTS
 
 ```bash
-# 需要设置 MIMO_API_KEY 环境变量
 export MIMO_API_KEY="your-key-here"
-
 python3 scripts/generate_audiobook.py --auto novel.txt ./output --tts-backend mimo
 ```
 
 ### 仅预览
 
 ```bash
-# 只生成前 3 段，快速确认音色效果
 python3 scripts/generate_audiobook.py --auto novel.txt ./output --preview-only
 ```
 
@@ -309,12 +335,14 @@ graph LR
     G --> H[🎵 合并输出]
 ```
 
+> ⚡ 快速路径（直接发小说）跳过「用户确认」，`auto_cast.py` 立即生成；说「先选音色」走完整确认流程。
+
 | Step | 说明 | 输出 |
 |---|---|---|
 | **1. 拆分章节** | 按「第X章/回/节」自动拆分，无标记则单章 | 章节列表 |
-| **2. 提取角色** | LLM 分析性别/年龄/性格/说话风格 | 角色档案 |
+| **2. 提取角色** | 性别/年龄/性格/说话风格分析 | 角色档案 |
 | **3. 匹配音色** | 根据特征自动匹配 + 情感标注 | 推荐方案表 |
-| **4. 用户确认** | 展示方案，可调整任意角色音色 | 确认/修改 |
+| **4. 用户确认** | 展示方案，可调整任意角色音色（快速路径跳过） | 确认/修改 |
 | **5. 生成音频** | Edge TTS / MiMo TTS 异步并发 | 分段 MP3 |
 | **6. 后处理** | 响度标准化 + 按章合并 + ID3 标签 | 最终 MP3 |
 
@@ -324,7 +352,9 @@ graph LR
 
 | Feature | Novel2Voice | ebook2audiobook | 传统 TTS 工具 | 在线朗读器 |
 |---|---|---|---|---|
-| 多角色自动分配 | ✅ LLM 识别 | ✅ | ❌ 手动 | ❌ 单角色 |
+| 多角色自动分配 | ✅ 自动识别 | ✅ | ❌ 手动 | ❌ 单角色 |
+| 扔文本即生成 | ✅ 快速路径 | ❌ | ❌ | ⚠️ 单声 |
+| 跨章音色不漂移 | ✅ characters.json | ⚠️ | ❌ | ❌ |
 | 情感/风格控制 | ✅ 50+ 标签 | ⚠️ SSML | ⚠️ 有限 | ❌ 无 |
 | 字幕转语音 | ✅ SRT/ASS | ❌ | ❌ | ❌ |
 | 并发生成 | ✅ 异步多线程 | ✅ | ❌ 串行 | ❌ |
@@ -342,14 +372,22 @@ graph LR
 novel2voice/
 ├── SKILL.md                           # Agent 指令（核心工作流）
 ├── README.md                          # ← 你在这里
+├── CHANGELOG.md                       # 更新日志
 ├── install.sh                         # 一键安装脚本
-├── .gitignore
+├── assets/
+│   ├── architecture.svg               # 🗺️ 实现路径拆解图
+│   ├── demo.gif                       # 🎬 终端演示
+│   ├── demo.mp4                       # ▶ 演示视频（含真实音频）
+│   └── demo.mp3                       # 🎧 演示音频
+├── examples/
+│   └── demo_novel.txt                 # 📄 演示小说原文
 ├── references/
 │   ├── voice-catalog.md               # 完整音色库 + 风格标签 + 角色映射
 │   ├── mimo-tts-api.md                # MiMo TTS API 文档
 │   ├── edge-tts-annotation-guide.md   # Edge TTS 标注规范
 │   └── generated-long-body.md         # 长文本处理策略
 └── scripts/
+    ├── auto_cast.py                   # ⚡ 扔小说自动多音色（零依赖）
     ├── generate_audiobook.py          # 主生成引擎
     ├── tts_voice.py                   # 单句 TTS 工具
     ├── tts_voice.sh                   # Shell 版 TTS
@@ -371,7 +409,9 @@ novel2voice/
 | 生成无声音 | FFmpeg 未安装 | `apt install ffmpeg` / `brew install ffmpeg` |
 | Edge TTS 连接失败 | 网络问题 | 脚本自动切换备用端点，或检查代理 |
 | 中文乱码 | 文件编码非 UTF-8 | 转换编码：`iconv -f GBK -t UTF-8 input.txt` |
-| 角色识别不准 | 文本格式特殊 | 手动指定 `--character-voices` |
+| 角色识别不准 | 文本格式特殊 | 手动指定 `--character-voices`，或预写 `characters.json` |
+| 两个角色声音一样 | 旧版本同组共用音色 | 升级 v2.20.0+，音色池全局不重样 |
+| 连载音色变了 | 未复用角色档案 | 加 `--characters characters.json` |
 | 生成太慢 | 未启用并发 | 加 `--async --concurrent 5` |
 | Windows 中文路径报错 | cmd 编码问题 | 用 `python` 代替 `python3`，路径避免中文 |
 | MiMo TTS 401 | API Key 无效 | 检查 `MIMO_API_KEY` 环境变量 |
@@ -384,17 +424,20 @@ novel2voice/
 | 文档 | 说明 |
 |---|---|
 | [SKILL.md](SKILL.md) | Agent 完整工作流指令 |
+| [CHANGELOG.md](CHANGELOG.md) | 版本更新日志 |
 | [Voice Catalog](references/voice-catalog.md) | 完整音色库、风格标签、角色→音色映射表 |
 | [MiMo TTS API](references/mimo-tts-api.md) | MiMo TTS 三种模型 API 文档 |
 | [Edge TTS Guide](references/edge-tts-annotation-guide.md) | Edge TTS 标注规范（角色/情绪/断句） |
 | [Long Body](references/generated-long-body.md) | 长文本处理扩展说明 |
 
 ---
+
 ## ⭐️ Star
 
 [![RepoStars](https://repostars.dev/api/embed?repo=jangviktor-web%2Fnovel2voice&theme=grape)](https://repostars.dev/?repos=jangviktor-web%2Fnovel2voice&theme=grape)
 
 ---
+
 ## 📄 License
 
 [MIT](LICENSE)
