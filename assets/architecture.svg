@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" font-family="'Noto Sans CJK SC','PingFang SC','Microsoft YaHei',sans-serif">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0f172a"/><stop offset="1" stop-color="#1e1b4b"/>
+  </linearGradient>
+  <linearGradient id="card" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity="0.14"/><stop offset="1" stop-color="#ffffff" stop-opacity="0.05"/>
+  </linearGradient>
+  <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+    <path d="M0,0 L10,5 L0,10 z" fill="#a78bfa"/>
+  </marker>
+</defs>
+<rect width="1200" height="520" rx="24" fill="url(#bg)"/>
+<text x="600" y="52" text-anchor="middle" font-size="30" font-weight="bold" fill="#f8fafc">🎙️ Novel2Voice 实现路径 · How it works</text>
+<text x="600" y="84" text-anchor="middle" font-size="16" fill="#c4b5fd">扔进小说 → 自动选角配音 → 多角色有声书 · Drop in a novel, get a full-cast audiobook</text>
+
+<!-- row of 6 stages -->
+<g font-size="19" font-weight="bold" fill="#ffffff" text-anchor="middle">
+  <g><rect x="30" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#38bdf8" stroke-width="2"/>
+     <text x="112" y="172" font-size="34">📄</text><text x="112" y="208">输入小说</text>
+     <text x="112" y="234" font-size="13" font-weight="normal" fill="#bae6fd">txt / 字幕 srt·ass</text>
+     <text x="112" y="256" font-size="13" font-weight="normal" fill="#bae6fd">直接发文本也行</text></g>
+  <g><rect x="225" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#818cf8" stroke-width="2"/>
+     <text x="307" y="172" font-size="34">✂️</text><text x="307" y="208">旁白/对话切分</text>
+     <text x="307" y="234" font-size="13" font-weight="normal" fill="#c7d2fe">引号 · 说话动词</text>
+     <text x="307" y="256" font-size="13" font-weight="normal" fill="#c7d2fe">章节自动拆分</text></g>
+  <g><rect x="420" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#a78bfa" stroke-width="2"/>
+     <text x="502" y="172" font-size="34">🎭</text><text x="502" y="208">角色提取</text>
+     <text x="502" y="234" font-size="13" font-weight="normal" fill="#ddd6fe">说话人归属</text>
+     <text x="502" y="256" font-size="13" font-weight="normal" fill="#ddd6fe">性别 / 年龄推断</text></g>
+  <g><rect x="615" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#e879f9" stroke-width="2"/>
+     <text x="697" y="172" font-size="34">🎨</text><text x="697" y="208">音色分配</text>
+     <text x="697" y="234" font-size="13" font-weight="normal" fill="#f5d0fe">每角色独立音色</text>
+     <text x="697" y="256" font-size="13" font-weight="normal" fill="#f5d0fe">同组也不重样</text></g>
+  <g><rect x="810" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#fb923c" stroke-width="2"/>
+     <text x="892" y="172" font-size="34">🔊</text><text x="892" y="208">TTS 合成</text>
+     <text x="892" y="234" font-size="13" font-weight="normal" fill="#fed7aa">Edge TTS 500+</text>
+     <text x="892" y="256" font-size="13" font-weight="normal" fill="#fed7aa">MiMo 可选 · 并发</text></g>
+  <g><rect x="1005" y="130" width="165" height="150" rx="16" fill="url(#card)" stroke="#34d399" stroke-width="2"/>
+     <text x="1087" y="172" font-size="34">🎧</text><text x="1087" y="208">合并输出</text>
+     <text x="1087" y="234" font-size="13" font-weight="normal" fill="#a7f3d0">ffmpeg 合并</text>
+     <text x="1087" y="256" font-size="13" font-weight="normal" fill="#a7f3d0">完整 / 分章 MP3</text></g>
+</g>
+<g stroke="#a78bfa" stroke-width="3" marker-end="url(#arr)">
+  <line x1="197" y1="205" x2="221" y2="205"/><line x1="392" y1="205" x2="416" y2="205"/>
+  <line x1="587" y1="205" x2="611" y2="205"/><line x1="782" y1="205" x2="806" y2="205"/>
+  <line x1="977" y1="205" x2="1001" y2="205"/>
+</g>
+
+<!-- persistence loop -->
+<rect x="420" y="340" width="360" height="96" rx="16" fill="url(#card)" stroke="#facc15" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="600" y="378" text-anchor="middle" font-size="19" font-weight="bold" fill="#fef9c3">💾 characters.json 跨章持久化</text>
+<text x="600" y="406" text-anchor="middle" font-size="14" fill="#fde68a">已定角色永不改派 · 连载分批生成音色不漂移</text>
+<path d="M 502 340 C 502 312, 640 312, 680 334" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+<path d="M 720 340 C 720 310, 560 308, 530 334" fill="none" stroke="#facc15" stroke-width="2.5" stroke-dasharray="6 5" marker-end="url(#arr)"/>
+
+<text x="600" y="492" text-anchor="middle" font-size="15" fill="#94a3b8">快速路径：直接发小说 → auto_cast.py 立即生成，跳过选音色确认 · Fast path skips voice confirmation</text>
+</svg>
